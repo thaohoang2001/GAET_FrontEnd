@@ -1,12 +1,24 @@
 <div class="card">
     <app-table
-        [data]="customers1"
+        title_list="Quản lý nhân sự"
+        [data]="[1, 2, 3, 444]"
         [columns]="columns"
-        [selection]="selectedCustomers1"
-        [globalFilterFields]="['name', 'country.name', 'representative.name', 'status']"
+        [selection]="[]"
+        [globalFilterFields]="['name', 'email']"
+        [config]="{
+            toolbar: { new: true, delete: false, export: true, sync: false },
+            actions: { view: true, edit: true, delete: false, export: true, sync: false }
+        }"
+        [paginationConfig]="{ enabled: true, rows: 10 ,rowsPerPageOptions:[5,10,25,50]}"
+        [first]="first"
+        [exportdata]="true"
+        (onView)="editCustomer($event)"
         (onEdit)="editCustomer($event)"
-        (onDelete)="deleteCustomer($event)"
-        (onDeleteSelected)="deleteSelectedCustomers()"
+        (onDelete)="editCustomer($event)"
+        (onSync)="editCustomer($event)"
+        (onDeleteSelected)="editCustomer()"
         (onExportCSV)="exportCSV()"
+        (onLazyLoad)="handleLazyLoad($event)"
+        [totalRecords]="10"
     />
 </div>

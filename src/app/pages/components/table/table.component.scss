@@ -1,0 +1,15 @@
+:host ::ng-deep .sticky-actions-header {
+  position: sticky;
+  right: 0;
+  background: white;
+  z-index: 2; /* cao hơn phần scroll body */
+  min-width: 160px;
+}
+
+:host ::ng-deep .sticky-actions-cell {
+  position: sticky;
+  right: 0;
+  background: white;
+  z-index: 1;
+  min-width: 160px;
+}

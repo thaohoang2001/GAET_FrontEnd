@@ -1,6 +1,7 @@
+import { LoadingService } from './../../../layout/service/loading.service';
 import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
-import { ConfirmationService, MessageService } from 'primeng/api';
-import { Table } from 'primeng/table';
+import { ConfirmationService, LazyLoadEvent, MessageService } from 'primeng/api';
+import { Table, TableLazyLoadEvent } from 'primeng/table';
 import { SHARED_MODULES } from '../../../shared/shared.module';
 import { TableComponent } from '../../components/table/table.component';
 import { Customer, CustomerService, Representative } from '../../service/customer.service';
@@ -14,7 +15,7 @@ interface expandedRows {
     standalone: true,
     imports: [SHARED_MODULES, TableComponent],
     templateUrl: './tabledemo.component.html',
-    styles: './tabledemo.component.scss',
+    styleUrls: ['./tabledemo.component.scss'],
     providers: [ConfirmationService, MessageService, CustomerService]
 })
 export class TableDemo implements OnInit {
@@ -30,62 +31,38 @@ export class TableDemo implements OnInit {
     activityValues: number[] = [0, 100];
     isExpanded: boolean = false;
     balanceFrozen: boolean = false;
-    loading: boolean = true;
-
+    first: number = 0
     columns = [
-        { field: 'code', header: 'Code' },
-        { field: 'name', header: 'Name' },
-        { field: 'category', header: 'Category' },
-        { field: 'price', header: 'Price' },
+        { field: 'name', header: 'Name', width: '20%', sort: true },
+        { field: 'email', header: 'Email', width: '30%' },
+        { field: 'role', header: 'Role', sort: true },
     ];
-
     @ViewChild('filter') filter!: ElementRef;
     @ViewChild(TableComponent) tableComponent!: TableComponent;
 
-    constructor(private customerService: CustomerService) { }
+    constructor(private customerService: CustomerService,
+        private loadingService: LoadingService
+    ) { }
 
     ngOnInit() {
-        this.customerService.getCustomersLarge().then((customers) => {
-            this.customers1 = customers;
-            this.loading = false;
-            // @ts-ignore
-            this.customers1.forEach((customer) => (customer.date = new Date(customer.date)));
-        });
-        this.customerService.getCustomersMedium().then((customers) => (this.customers2 = customers));
-        this.customerService.getCustomersLarge().then((customers) => (this.customers3 = customers));
-
-        this.representatives = [
-            { name: 'Amy Elsner', image: 'amyelsner.png' },
-            { name: 'Anna Fali', image: 'annafali.png' },
-            { name: 'Asiya Javayant', image: 'asiyajavayant.png' },
-            { name: 'Bernardo Dominic', image: 'bernardodominic.png' },
-            { name: 'Elwin Sharvill', image: 'elwinsharvill.png' },
-            { name: 'Ioni Bowcher', image: 'ionibowcher.png' },
-            { name: 'Ivan Magalhaes', image: 'ivanmagalhaes.png' },
-            { name: 'Onyama Limba', image: 'onyamalimba.png' },
-            { name: 'Stephen Shaw', image: 'stephenshaw.png' },
-            { name: 'XuXue Feng', image: 'xuxuefeng.png' }
-        ];
-
-        this.statuses = [
-            { label: 'Unqualified', value: 'unqualified' },
-            { label: 'Qualified', value: 'qualified' },
-            { label: 'New', value: 'new' },
-            { label: 'Negotiation', value: 'negotiation' },
-            { label: 'Renewal', value: 'renewal' },
-            { label: 'Proposal', value: 'proposal' }
-        ];
+        this.loadingService.show()
+        setTimeout(() => {
+            this.loadingService.hide()
+        }, 500);
     }
-
-    editCustomer(customer: Customer | null) {
-        console.log("customer",customer)
-        if (customer) {
-            this.selectedCustomer = { ...customer };
-            console.log('Edit:', this.selectedCustomer);
-        } else {
-            this.selectedCustomer = {};
-            console.log('Create new customer');
-        }
+    handleLazyLoad(event: TableLazyLoadEvent) {
+        console.log("event", event)
+    }
+    editCustomer(customer?: Customer | null) {
+        this.loadingService.show()
+        // console.log("customer", customer)
+        // if (customer) {
+        //     this.selectedCustomer = { ...customer };
+        //     console.log('Edit:', this.selectedCustomer);
+        // } else {
+        //     this.selectedCustomer = {};
+        //     console.log('Create new customer');
+        // }
     }
 
     deleteCustomer(customer: Customer) {
