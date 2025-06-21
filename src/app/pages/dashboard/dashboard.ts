@@ -25,11 +25,9 @@ import { RevenueStreamWidget } from './components/revenuestreamwidget';
 })
 export class Dashboard {
     constructor(private loadingService:LoadingService){
-        loadingService.show()
+        this.loadingService.show()
         setTimeout(() => {
-        loadingService.hide()
+        this.loadingService.hide()
         }, 2000);
     }
-
-
 }

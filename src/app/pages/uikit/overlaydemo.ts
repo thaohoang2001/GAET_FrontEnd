@@ -1,16 +1,15 @@
 import { Component, OnInit } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { ConfirmationService, MessageService } from 'primeng/api';
 import { ButtonModule } from 'primeng/button';
-import { DialogModule } from 'primeng/dialog';
-import { ToastModule } from 'primeng/toast';
-import { DrawerModule } from 'primeng/drawer';
-import { Popover, PopoverModule } from 'primeng/popover';
 import { ConfirmPopupModule } from 'primeng/confirmpopup';
+import { DialogModule } from 'primeng/dialog';
+import { DrawerModule } from 'primeng/drawer';
 import { InputTextModule } from 'primeng/inputtext';
-import { FormsModule } from '@angular/forms';
-import { TooltipModule } from 'primeng/tooltip';
+import { Popover, PopoverModule } from 'primeng/popover';
 import { TableModule } from 'primeng/table';
-import { Product, ProductService } from '../service/product.service';
+import { ToastModule } from 'primeng/toast';
+import { TooltipModule } from 'primeng/tooltip';
 
 @Component({
     selector: 'app-overlay-demo',
@@ -37,7 +36,7 @@ import { Product, ProductService } from '../service/product.service';
                 <div class="flex flex-wrap gap-2">
                     <p-button type="button" label="Show" (click)="toggleDataTable(op2, $event)" />
                     <p-popover #op2 id="overlay_panel" [style]="{ width: '450px' }">
-                        <p-table [value]="products" selectionMode="single" [(selection)]="selectedProduct" dataKey="id" [rows]="5" [paginator]="true" (onRowSelect)="onProductSelect(op2, $event)">
+                        <!-- <p-table [value]="products" selectionMode="single" [(selection)]="selectedProduct" dataKey="id" [rows]="5" [paginator]="true" (onRowSelect)="onProductSelect(op2, $event)">
                             <ng-template #header>
                                 <tr>
                                     <th>Name</th>
@@ -52,7 +51,7 @@ import { Product, ProductService } from '../service/product.service';
                                     <td>{{ product.price }}</td>
                                 </tr>
                             </ng-template>
-                        </p-table>
+                        </p-table> -->
                     </p-popover>
                     <p-toast />
                 </div>
@@ -133,14 +132,13 @@ import { Product, ProductService } from '../service/product.service';
             </div>
         </div>
     </div>`,
-    providers: [ConfirmationService, MessageService, ProductService]
+    providers: [ConfirmationService, MessageService]
 })
 export class OverlayDemo implements OnInit {
     images: any[] = [];
 
     display: boolean = false;
 
-    products: Product[] = [];
 
     visibleLeft: boolean = false;
 
@@ -154,16 +152,13 @@ export class OverlayDemo implements OnInit {
 
     displayConfirmation: boolean = false;
 
-    selectedProduct!: Product;
 
     constructor(
-        private productService: ProductService,
         private confirmationService: ConfirmationService,
         private messageService: MessageService
     ) {}
 
     ngOnInit() {
-        this.productService.getProductsSmall().then((products) => (this.products = products));
 
         this.images = [];
         this.images.push({

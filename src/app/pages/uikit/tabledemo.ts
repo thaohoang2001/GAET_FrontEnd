@@ -17,7 +17,6 @@ import { InputIconModule } from 'primeng/inputicon';
 import { IconFieldModule } from 'primeng/iconfield';
 import { TagModule } from 'primeng/tag';
 import { Customer, CustomerService, Representative } from '../service/customer.service';
-import { Product, ProductService } from '../service/product.service';
 
 interface expandedRows {
     [key: string]: boolean;
@@ -238,7 +237,7 @@ interface expandedRows {
 
         <div class="card">
             <div class="font-semibold text-xl mb-4">Row Expansion</div>
-            <p-table [value]="products" dataKey="name" [expandedRowKeys]="expandedRows" responsiveLayout="scroll">
+            <p-table [value]="[]" dataKey="name" [expandedRowKeys]="expandedRows" responsiveLayout="scroll">
                 <ng-template #caption>
                     <button pButton icon="pi pi-fw {{ isExpanded ? 'pi-minus' : 'pi-plus' }}" label="{{ isExpanded ? 'Collapse All' : 'Expand All' }}" (click)="expandAll()"></button>
                     <div class="flex table-header"></div>
@@ -403,7 +402,7 @@ interface expandedRows {
             font-weight: bold;
         }
     `,
-    providers: [ConfirmationService, MessageService, CustomerService, ProductService]
+    providers: [ConfirmationService, MessageService, CustomerService]
 })
 export class TableDemo implements OnInit {
     customers1: Customer[] = [];
@@ -419,8 +418,6 @@ export class TableDemo implements OnInit {
     representatives: Representative[] = [];
 
     statuses: any[] = [];
-
-    products: Product[] = [];
 
     rowGroupMetadata: any;
 
@@ -438,7 +435,6 @@ export class TableDemo implements OnInit {
 
     constructor(
         private customerService: CustomerService,
-        private productService: ProductService
     ) {}
 
     ngOnInit() {
@@ -451,7 +447,6 @@ export class TableDemo implements OnInit {
         });
         this.customerService.getCustomersMedium().then((customers) => (this.customers2 = customers));
         this.customerService.getCustomersLarge().then((customers) => (this.customers3 = customers));
-        this.productService.getProductsWithOrdersSmall().then((data) => (this.products = data));
 
         this.representatives = [
             { name: 'Amy Elsner', image: 'amyelsner.png' },
@@ -504,11 +499,11 @@ export class TableDemo implements OnInit {
     }
 
     expandAll() {
-        if (!this.isExpanded) {
-            this.products.forEach((product) => (product && product.name ? (this.expandedRows[product.name] = true) : ''));
-        } else {
-            this.expandedRows = {};
-        }
+        // if (!this.isExpanded) {
+        //     this.products.forEach((product) => (product && product.name ? (this.expandedRows[product.name] = true) : ''));
+        // } else {
+        //     this.expandedRows = {};
+        // }
         this.isExpanded = !this.isExpanded;
     }
 

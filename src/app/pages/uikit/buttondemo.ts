@@ -183,7 +183,7 @@ constructor(private loadingService: LoadingService) {}
     loading = [false, false, false, false];
 
     ngOnInit() {
-         this.loadingService.show();
+        //  this.loadingService.show();
         this.items = [{ label: 'Update', icon: 'pi pi-refresh' }, { label: 'Delete', icon: 'pi pi-times' }, { label: 'Angular.io', icon: 'pi pi-info', url: 'http://angular.io' }, { separator: true }, { label: 'Setup', icon: 'pi pi-cog' }];
     }
 

@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { SHARED_MODULES } from '../../../shared/shared.module';
-import { Product, ProductService } from '../../service/product.service';
+import { Product, ProductService } from '../../service/products.service';
 
 @Component({
     standalone: true,
@@ -39,6 +39,6 @@ export class RecentSalesWidget {
     constructor(private productService: ProductService) {}
 
     ngOnInit() {
-        this.productService.getProductsSmall().then((data) => (this.products = data));
+        // this.productService.getProductsSmall().then((data) => (this.products = data));
     }
 }
