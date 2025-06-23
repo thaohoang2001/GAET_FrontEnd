@@ -1,0 +1,12 @@
+<div class="card">
+    <app-table
+        [data]="customers1"
+        [columns]="columns"
+        [selection]="selectedCustomers1"
+        [globalFilterFields]="['name', 'country.name', 'representative.name', 'status']"
+        (onEdit)="editCustomer($event)"
+        (onDelete)="deleteCustomer($event)"
+        (onDeleteSelected)="deleteSelectedCustomers()"
+        (onExportCSV)="exportCSV()"
+    />
+</div>

@@ -3,8 +3,8 @@ import { ButtonDemo } from './buttondemo';
 import { FormLayoutDemo } from './formlayoutdemo';
 import { InputDemo } from './inputdemo';
 import { OverlayDemo } from './overlaydemo';
-import { TableDemo } from './tabledemo';
 import { MessagesDemo } from './messagedemo';
+import { TableDemo } from './tabledemo/tabledemo.component';
 
 export default [
     { path: 'button', data: { breadcrumb: 'Button' }, component: ButtonDemo },
