@@ -11,6 +11,7 @@ export class BaseResponse<T> {
   data!:       T;
   code!:       number;
   statusCode!: number;
+  status!: number;
   message!:    string;
   traceId!:    string;
 }

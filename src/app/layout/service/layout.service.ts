@@ -85,7 +85,22 @@ export class LayoutService {
                 this.onConfigUpdate();
             }
         });
+        effect(() => {
+            const config = this.layoutConfig();
 
+            if (!this.initialized || !config) {
+                this.initialized = true;
+                return;
+            }
+            this.transitionComplete.set(false);
+            requestAnimationFrame(() => {
+                setTimeout(() => {
+                    this.transitionComplete.set(true);
+                }, 100); 
+            });
+
+            this.handleDarkModeTransition(config);
+        });
         effect(() => {
             const config = this.layoutConfig();
 
@@ -96,8 +111,9 @@ export class LayoutService {
 
             this.handleDarkModeTransition(config);
         });
-    }
 
+
+    }
     private handleDarkModeTransition(config: layoutConfig): void {
         if ((document as any).startViewTransition) {
             this.startViewTransition(config);
@@ -116,7 +132,7 @@ export class LayoutService {
             .then(() => {
                 this.onTransitionEnd();
             })
-            .catch(() => {});
+            .catch(() => { });
     }
 
     toggleDarkMode(config?: layoutConfig): void {

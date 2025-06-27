@@ -1,0 +1,82 @@
+<form [formGroup]="form" (ngSubmit)="submitForm()" class="space-y-8">
+  <!-- Grid 2 cột -->
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+    <!-- InputText -->
+    <div class="card p-4 space-y-4">
+      <div class="text-xl font-semibold">InputText</div>
+
+      <div class="space-y-2">
+        <input pInputText formControlName="inputText1" placeholder="Required" />
+        <small class="text-red-500" *ngIf="form.get('inputText1')?.touched && form.get('inputText1')?.hasError('required')">Bắt buộc</small>
+      </div>
+
+      <div class="space-y-2">
+        <input pInputText formControlName="inputText2" placeholder="MinLength 3" />
+        <small class="text-red-500" *ngIf="form.get('inputText2')?.hasError('minlength')">Tối thiểu 3 ký tự</small>
+      </div>
+
+      <input pInputText formControlName="inputText3" placeholder="Disabled" [disabled]="true" />
+
+      <div class="space-y-2">
+        <input pInputText formControlName="inputText4" placeholder="Only letters/numbers" />
+        <small class="text-red-500" *ngIf="form.get('inputText4')?.hasError('pattern')">Không được chứa ký tự đặc biệt</small>
+      </div>
+    </div>
+
+    <!-- Textarea -->
+    <div class="card p-4 space-y-2">
+      <div class="text-xl font-semibold">Textarea</div>
+      <textarea pTextarea formControlName="textarea" rows="3" placeholder="Nội dung"></textarea>
+      <small class="text-red-500" *ngIf="form.get('textarea')?.hasError('maxlength')">Tối đa 500 ký tự</small>
+    </div>
+
+    <!-- Datepicker -->
+    <div class="card p-4 space-y-2">
+      <div class="text-xl font-semibold">DatePicker</div>
+      <p-calendar formControlName="calendarValue" [showIcon]="true" [showButtonBar]="true"></p-calendar>
+      <small class="text-red-500" *ngIf="form.get('calendarValue')?.invalid && form.get('calendarValue')?.touched">Bắt buộc</small>
+    </div>
+
+    <!-- InputNumber -->
+    <div class="card p-4 space-y-2">
+      <div class="text-xl font-semibold">InputNumber</div>
+      <p-inputnumber formControlName="inputNumberValue" [showButtons]="true" mode="decimal"></p-inputnumber>
+      <small class="text-red-500" *ngIf="form.get('inputNumberValue')?.hasError('min')">Giá trị tối thiểu là 1</small>
+    </div>
+
+    <!-- Slider -->
+    <div class="card p-4 space-y-2">
+      <div class="text-xl font-semibold">Slider</div>
+      <p-slider formControlName="sliderValue"></p-slider>
+    </div>
+
+    <!-- Checkbox -->
+    <div class="card p-4 space-y-2">
+      <div class="text-xl font-semibold">Checkbox</div>
+      <div class="flex items-center gap-2">
+        <p-checkbox inputId="check1" value="Chicago" formControlName="checkboxValue"></p-checkbox>
+        <label for="check1">Chicago</label>
+      </div>
+      <small class="text-red-500" *ngIf="form.get('checkboxValue')?.touched && form.get('checkboxValue')?.invalid">Chọn ít nhất 1</small>
+    </div>
+
+    <!-- Dropdown -->
+    <div class="card p-4 space-y-2">
+      <div class="text-xl font-semibold">Dropdown</div>
+      <p-dropdown formControlName="dropdownValue" [options]="dropdownValues" optionLabel="name" placeholder="Select One"></p-dropdown>
+      <small class="text-red-500" *ngIf="form.get('dropdownValue')?.invalid && form.get('dropdownValue')?.touched">Bắt buộc chọn</small>
+    </div>
+
+    <!-- MultiSelect -->
+    <div class="card p-4 space-y-2">
+      <div class="text-xl font-semibold">MultiSelect</div>
+      <p-multiSelect formControlName="multiselectSelectedCountries" [options]="multiselectCountries" optionLabel="name" display="chip" [filter]="true"></p-multiSelect>
+      <small class="text-red-500" *ngIf="form.get('multiselectSelectedCountries')?.invalid && form.get('multiselectSelectedCountries')?.touched">Chọn ít nhất 1</small>
+    </div>
+  </div>
+
+  <!-- Submit Button -->
+  <div class="text-center">
+    <button pButton type="submit" label="Submit" [disabled]="form.invalid"></button>
+  </div>
+</form>

@@ -7,6 +7,7 @@ import { AppConfigurator } from './app.configurator';
 import { LayoutService } from '../service/layout.service';
 import { ButtonModule } from 'primeng/button';
 import { Menu } from 'primeng/menu';
+import { LoadingService } from '../service/loading.service';
 
 @Component({
     selector: 'app-topbar',
@@ -62,7 +63,9 @@ import { Menu } from 'primeng/menu';
 export class AppTopbar {
     items!: MenuItem[];
 
-    constructor(public layoutService: LayoutService) {
+    constructor(public layoutService: LayoutService,
+        private loadingService:LoadingService
+    ) {
         this.items = [
 
             {

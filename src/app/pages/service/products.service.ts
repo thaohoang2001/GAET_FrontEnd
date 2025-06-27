@@ -11,7 +11,7 @@ export interface Product {
 import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { BaseResponse } from '../../utils/res/app.response';
+import { BaseResponse, PaginationResponse } from '../../utils/res/app.response';
 import { ResponseHandlerService } from '../../layout/service/responseHandler.service';
 
 @Injectable({
@@ -20,19 +20,21 @@ import { ResponseHandlerService } from '../../layout/service/responseHandler.ser
 export class ProductService {
   private http = inject(HttpClient);
   private responseHandler = inject(ResponseHandlerService);
-  private apiUrl = 'https://api.example.com/products';
+  private apiUrl = 'https://tpp-portal-api-dev.savyint.com/api/v1/products';
 
   // Lấy danh sách sản phẩm
-  getProducts(): Observable<BaseResponse<Product[]>> {
+
+  // Observable<BaseResponse<PaginationResponse<CountryModel>>>
+  getProducts(): Observable<BaseResponse<PaginationResponse<Product[]>>> {
     return this.responseHandler.handleApiCall(
-      this.http.get<BaseResponse<Product[]>>(this.apiUrl),
+      this.http.get<any>(this.apiUrl),
       {
         successMessage: "Tải danh sách sản phẩm thành công!",
         errorMessage: "Không thể tải danh sách sản phẩm"
       }
     );
   }
-
+   
   // Lấy chi tiết sản phẩm với retry logic mạnh
   getProductById(id: number): Observable<BaseResponse<Product>> {
     return this.responseHandler.handleApiCall(

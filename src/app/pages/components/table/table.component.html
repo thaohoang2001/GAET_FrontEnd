@@ -1,83 +1,105 @@
-<!-- ✅ REFACTORED APP-TABLE COMPONENT -->
 <p-toolbar>
     <ng-template #start>
-        <p-button *ngIf="config?.toolbar?.new" label="New" icon="pi pi-plus" class="mr-2" (click)="onEdit.emit(null)" pTooltip="Thêm mới" tooltipPosition="top" />
+        <p-button *ngIf="config?.toolbar?.new" label="New" icon="pi pi-plus" class="mr-2" (click)="onEdit.emit(null)"
+            pTooltip="Thêm mới" tooltipPosition="top" />
 
-        <p-button *ngIf="config?.toolbar?.delete" severity="danger" label="Delete" icon="pi pi-trash" outlined (click)="onDeleteSelected.emit()" [disabled]="!selection?.length" pTooltip="Xóa các mục đã chọn" tooltipPosition="top" />
+        <p-button *ngIf="config?.toolbar?.delete" severity="danger" label="Delete" icon="pi pi-trash" outlined
+            (click)="onDeleteSelected.emit()" [disabled]="!selection.length" pTooltip="Xóa các mục đã chọn"
+            tooltipPosition="top" />
     </ng-template>
 
     <ng-template #end>
-        <p-button *ngIf="config?.toolbar?.export" label="Export" icon="pi pi-upload" severity="secondary" (click)="onExportCSV.emit()" pTooltip="Tải xuống CSV" tooltipPosition="top" />
+        <p-button *ngIf="config?.toolbar?.export" label="Export" icon="pi pi-upload" severity="secondary"
+            (click)="onExportCSV.emit()" pTooltip="Tải xuống CSV" tooltipPosition="top" />
 
-        <p-button *ngIf="config?.toolbar?.sync" label="Sync" icon="pi pi-refresh" severity="info" class="ml-2" (click)="onSync.emit()" pTooltip="Đồng bộ dữ liệu" tooltipPosition="top" />
+        <p-button *ngIf="config?.toolbar?.sync" label="Sync" icon="pi pi-refresh" severity="info" class="ml-2"
+            (click)="onSync.emit()" pTooltip="Đồng bộ dữ liệu" tooltipPosition="top" />
     </ng-template>
 </p-toolbar>
+<ng-container *ngIf="layout.transitionComplete() && data">
+    <p-table #dt [value]="data" [scrollable]="true" scrollDirection="horizontal" [paginator]="paginationConfig.enabled"
+        [rows]="paginationConfig.rows || 10" [first]="first" [lazy]="true" (onLazyLoad)="handleLazyLoad($event)"
+        [rowHover]="true" [columns]="columns" dataKey="id" [totalRecords]="totalRecords"
+        [globalFilterFields]="globalFilterFields" [style]="{ minWidth: '100%' }" [(selection)]="selection"
+        (selectionChange)="onSelectionChange($event)" [tableStyle]="{ width: '100%' }"
+        [rowsPerPageOptions]="paginationConfig.rowsPerPageOptions">
+        <ng-template pTemplate="caption">
+            <div class="flex items-center justify-between">
+                <h5 class="m-0">{{ title_list }}</h5>
+                <p-iconfield>
+                    <p-inputicon styleClass="pi pi-search" />
+                    <input pInputText type="text" (keyup.enter)="handleSearch($event)" 
+                        placeholder="Search..." />
+                        <!-- (blur)="handleSearch($event)" -->
+                </p-iconfield>
+            </div>
+        </ng-template>
 
-<p-table
-    #dt
-    [value]="data"
-    [scrollable]="true"
-    scrollDirection="horizontal"
-    [style]="{ minWidth: '100%' }"
-    [paginator]="paginationConfig?.enabled"
-    [rows]="paginationConfig?.rows || 10"
-    [first]="first"
-    [lazy]="true"
-    (onLazyLoad)="handleLazyLoad($event)"
-    [rowHover]="true"
-    [columns]="columns"
-    [selection]="selection"
-    [(selection)]="selection"
-    dataKey="id"
-    [totalRecords]="totalRecords"
-    [globalFilterFields]="globalFilterFields"
-    [tableStyle]="{ minWidth: '75rem' }"
-    [rowsPerPageOptions]="paginationConfig?.rowsPerPageOptions"
->
-    <ng-template pTemplate="caption">
-        <div class="flex items-center justify-between">
-            <h5 class="m-0">{{ title_list }}</h5>
-            <p-iconfield>
-                <p-inputicon styleClass="pi pi-search" />
-                <input pInputText type="text" (keyup.enter)="dt.filterGlobal($event.target, 'contains')"
-                 (blur)="dt.filterGlobal($event.target, 'contains')"
-                placeholder="Search..." />
-            </p-iconfield>
-        </div>
-    </ng-template>
+        <ng-template pTemplate="header" let-columns>
+            <tr>
+                <th *ngIf="showSelectionColumn" style="width: 50px; text-align: center">
+                    <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
+                </th>
 
-    <ng-template pTemplate="header" let-columns>
-        <tr>
-            <th *ngFor="let col of columns" [pSortableColumn]="col.field" [style.width]="col.width" [ngStyle]="col.style" [ngClass]="col.styleClass">
-                {{ col.header }}
-                <p-sortIcon [field]="col.field" *ngIf="col.sort" />
-            </th>
-            <th class="sticky-actions-header">Actions</th>
-        </tr>
-    </ng-template>
+                <th style="width: 60px; min-width: 60px">STT</th>
+                <th *ngFor="let col of columns" [pSortableColumn]="col.field" [style.width]="col.width"
+                    [ngStyle]="col.style" [ngClass]="col.styleClass">
+                    {{ col.header }}
+                    <p-sortIcon [field]="col.field" *ngIf="col.sort" />
+                </th>
+                <th class="sticky-actions-header action-col">Actions</th>
+            </tr>
+        </ng-template>
 
-    <ng-template pTemplate="body" let-row let-columns="columns">
-        <tr>
-            <td *ngFor="let col of columns" [style.width]="col.width" [ngStyle]="col.style" [ngClass]="col.styleClass">
-                {{ row[col.field] }}
-            </td>
-            <td class="flex gap-2 sticky-actions-cell">
-                <ng-container *ngIf="config?.actions">
-                    <p-button *ngIf="config.actions?.view" icon="pi pi-eye" severity="warn" [rounded]="true" [outlined]="true" (click)="onView.emit(row)" pTooltip="Xem chi tiết" tooltipPosition="top" />
+        <ng-template pTemplate="body" let-row let-rowIndex="rowIndex" let-columns="columns">
+            <tr>
+                <td *ngIf="showSelectionColumn" class="text-center">
+                    <p-tableCheckbox [value]="row"></p-tableCheckbox>
+                </td>
+                <td class="text-center">{{ rowIndex + first + 1 }}</td>
+                <td *ngFor="let col of columns" [style.width]="col.width" [ngStyle]="col.style"
+                    [ngClass]="col.styleClass" tooltipPosition="top" [pTooltip]="row[col.field]">
+                    <ng-container [ngSwitch]="col.type">
+                        <p-tag *ngSwitchCase="'tag'" [value]="row[col.field]"
+                            [severity]="tagConfig[col.field][row[col.field]] || 'info'" />
+                        <span *ngSwitchDefault>{{ row[col.field] }}</span>
+                    </ng-container>
+                </td>
 
-                    <p-button *ngIf="config.actions?.edit" icon="pi pi-file-edit" class="mr-1" [rounded]="true" [outlined]="true" (click)="onEdit.emit(row)" pTooltip="Chỉnh sửa" tooltipPosition="top" />
+                <td class="flex gap-2 sticky-actions-cell action-col text-center">
+                    <ng-container *ngIf="config?.actions">
+                        <p-button *ngIf="config.actions?.view" icon="pi pi-eye" severity="warn" [rounded]="true"
+                            [outlined]="true" (click)="onView.emit(row)" pTooltip="Xem chi tiết"
+                            tooltipPosition="top" />
 
-                    <p-button *ngIf="config.actions?.sync" icon="pi pi-sync" severity="info" class="mr-1" [rounded]="true" [outlined]="true" (click)="onSync.emit(row)" pTooltip="Đồng bộ" tooltipPosition="top" />
+                        <p-button *ngIf="config.actions?.edit" icon="pi pi-file-edit" class="" [rounded]="true"
+                            [outlined]="true" (click)="onEdit.emit(row)" pTooltip="Chỉnh sửa" tooltipPosition="top" />
 
-                    <p-button *ngIf="config.actions?.delete" icon="pi pi-trash" severity="danger" [rounded]="true" [outlined]="true" (click)="onDelete.emit(row)" pTooltip="Xóa" tooltipPosition="top" />
+                        <p-button *ngIf="config.actions?.sync" icon="pi pi-sync" severity="info" class=""
+                            [rounded]="true" [outlined]="true" (click)="onSync.emit(row)" pTooltip="Đồng bộ"
+                            tooltipPosition="top" />
 
-                    <p-button *ngIf="config.actions?.export && exportdata" icon="pi pi-download" severity="info" [rounded]="true" [outlined]="true" (click)="exportCSV()" pTooltip="Tải xuống file CSV" tooltipPosition="top" />
-                </ng-container>
-            </td>
-        </tr>
-    </ng-template>
+                        <p-button *ngIf="config.actions?.delete" icon="pi pi-trash" severity="danger" [rounded]="true"
+                            [outlined]="true" (click)="onDelete.emit(row)" pTooltip="Xóa" tooltipPosition="top" />
 
-    <ng-template pTemplate="summary">
-        <div class="flex justify-between">In total there are {{ totalRecords }} records.</div>
-    </ng-template>
-</p-table>
+                        <p-button *ngIf="config.actions?.export && exportdata" icon="pi pi-download" severity="info"
+                            [rounded]="true" [outlined]="true" (click)="exportCSV()" pTooltip="Tải xuống file CSV"
+                            tooltipPosition="top" />
+                    </ng-container>
+                </td>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+            <tr>
+                <td [attr.colspan]="columns.length + 2" class="text-center empty-message-cell">
+                    <div class="flex justify-center items-center h-24 text-gray-500 dark:text-gray-400 italic"><i
+                            class="pi pi-info-circle mr-2"></i> Không có dữ liệu để hiển thị.</div>
+                </td>
+            </tr>
+        </ng-template>
+
+        <ng-template pTemplate="summary">
+            <div class="flex justify-between">In total there are {{ totalRecords }} records.</div>
+        </ng-template>
+    </p-table>
+</ng-container>

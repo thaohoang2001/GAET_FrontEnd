@@ -23,7 +23,7 @@ import { ResponseHandlerService } from '../../layout/service/responseHandler.ser
               icon="pi pi-refresh" 
               class="mr-2"
               [loading]="loadingService.loading"
-              (onClick)="loadProducts()">
+             >
             </p-button>
             <p-button 
               label="Tạo sản phẩm mẫu" 
@@ -259,19 +259,9 @@ export class ProductManagementComponent implements OnInit {
   showDetailDialog = false;
 
   ngOnInit() {
-    this.loadProducts();
   }
 
-  loadProducts() {
-    this.productService.getProducts().subscribe({
-      next: (response: { data: Product[] }) => {
-        this.products = response.data;
-      },
-      error: (error: unknown) => {
-        console.error('Lỗi tải sản phẩm:', error);
-      }
-    });
-  }
+
 
   viewProduct(id: number) {
     this.productService['getProductById'](id).subscribe({
@@ -361,7 +351,6 @@ export class ProductManagementComponent implements OnInit {
 
   searchProducts() {
     if (!this.searchKeyword.trim()) {
-      this.loadProducts();
       return;
     }
 

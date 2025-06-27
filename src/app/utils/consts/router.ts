@@ -3,3 +3,7 @@ export enum authenRouter {
   loginJWT = '/authentication/login-admin',
   logout = '/operator/logout',
 }
+
+export enum ProductsRouter {
+  list = '/products',
+}

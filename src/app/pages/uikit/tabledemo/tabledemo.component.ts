@@ -1,10 +1,14 @@
-import { LoadingService } from './../../../layout/service/loading.service';
 import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
-import { ConfirmationService, LazyLoadEvent, MessageService } from 'primeng/api';
-import { Table, TableLazyLoadEvent } from 'primeng/table';
+import { Router } from '@angular/router';
+import { ConfirmationService, MessageService } from 'primeng/api';
+import { Table } from 'primeng/table';
+import { catchError, finalize, of } from 'rxjs';
 import { SHARED_MODULES } from '../../../shared/shared.module';
 import { TableComponent } from '../../components/table/table.component';
 import { Customer, CustomerService, Representative } from '../../service/customer.service';
+import { ProductService } from '../../service/products.service';
+import { LoadingService } from './../../../layout/service/loading.service';
+import { DetailComponent } from "./detail/detail.component";
 
 interface expandedRows {
     [key: string]: boolean;
@@ -13,7 +17,7 @@ interface expandedRows {
 @Component({
     selector: 'app-table-demo',
     standalone: true,
-    imports: [SHARED_MODULES, TableComponent],
+    imports: [SHARED_MODULES, TableComponent, DetailComponent],
     templateUrl: './tabledemo.component.html',
     styleUrls: ['./tabledemo.component.scss'],
     providers: [ConfirmationService, MessageService, CustomerService]
@@ -31,54 +35,109 @@ export class TableDemo implements OnInit {
     activityValues: number[] = [0, 100];
     isExpanded: boolean = false;
     balanceFrozen: boolean = false;
-    first: number = 0
+    first: number = 0;
+    dataList: any[] = []
+
+    tagConfig: Record<string, Record<string, 'success' | 'info' | 'warning' | 'danger'>> = {
+        status: {
+            'Hoạt động': 'success',
+            'Tạm khóa': 'warning',
+            'Đã xóa': 'danger',
+            'Thông tin': 'info'
+        }
+    };
+
     columns = [
-        { field: 'name', header: 'Name', width: '20%', sort: true },
-        { field: 'email', header: 'Email', width: '30%' },
-        { field: 'role', header: 'Role', sort: true },
+        { field: 'avatar', header: 'Avatar', styleClass: 'min-w-[60px]' },
+        { field: 'name', header: 'Họ tên' },
+        { field: 'email', header: 'Email' },
+        { field: 'phone', header: 'SĐT' },
+        { field: 'age', header: 'Tuổi' },
+        { field: 'role', header: 'Vai trò' },
+        { field: 'status', header: 'Trạng thái', type: 'tag' },
+        { field: 'lastLogin', header: 'Lần đăng nhập' }
     ];
+
     @ViewChild('filter') filter!: ElementRef;
     @ViewChild(TableComponent) tableComponent!: TableComponent;
 
-    constructor(private customerService: CustomerService,
-        private loadingService: LoadingService
+    constructor(
+        private customerService: CustomerService,
+        private loadingService: LoadingService,
+        private productService: ProductService,
+        private router: Router
     ) { }
 
     ngOnInit() {
-        this.loadingService.show()
-        setTimeout(() => {
-            this.loadingService.hide()
-        }, 500);
+        this.getData()
     }
-    handleLazyLoad(event: TableLazyLoadEvent) {
-        console.log("event", event)
+    handleLazyLoad(event: any) {
+        console.log('event', event?.filters?.global?.target);
+    }
+
+    getData() {
+        this.loadingService.show();
+        this.productService
+            .getProducts()
+            .pipe(
+                catchError((error) => {
+                    console.error('Đã xảy ra lỗi:', error);
+                    return of([]); // trả về giá trị rỗng để không làm hỏng stream
+                }),
+                finalize(() => {
+                    this.loadingService.hide();
+                    // Luôn được gọi khi Observable kết thúc (thành công hoặc lỗi)
+                    console.log('Tắt loading');
+                })
+            )
+            .subscribe({
+                next: (data: any) => {
+                    console.log('Dữ liệu nhận được:', data);
+                    this.dataList = data?.data
+                },
+                error: (err) => {
+                    // Thường không cần thiết nếu bạn đã bắt lỗi trong catchError
+                    console.error('Lỗi không bắt được trong catchError:', err);
+                },
+                complete: () => {
+                    console.log('Hoàn thành gọi API');
+                }
+            });
     }
     editCustomer(customer?: Customer | null) {
         this.loadingService.show()
-        // console.log("customer", customer)
-        // if (customer) {
-        //     this.selectedCustomer = { ...customer };
-        //     console.log('Edit:', this.selectedCustomer);
-        // } else {
-        //     this.selectedCustomer = {};
-        //     console.log('Create new customer');
-        // }
+        if (customer) {
+            console.log('Edit:', customer);
+            this.router.navigate([`/uikit/table/${customer.id}`]);
+            this.selectedCustomer = { ...customer };
+            this.loadingService.hide()
+        } else {
+            this.loadingService.hide()
+            this.selectedCustomer = {};
+            console.log('Create new customer');
+        }
     }
-
+    handleSearchKeyword(keyword: any) {
+        console.log('Từ khóa tìm kiếm:', keyword?.target?.value);
+        this.loadingService.show();
+        setTimeout(() => {
+            this.loadingService.hide();
+        }, 500);
+    }
     deleteCustomer(customer: Customer) {
-        this.customers1 = this.customers1.filter(c => c.id !== customer.id);
+        this.customers1 = this.customers1.filter((c) => c.id !== customer.id);
         this.selectedCustomer = {};
         console.log('Deleted customer:', customer);
     }
 
     deleteSelectedCustomers() {
-        this.customers1 = this.customers1.filter(c => !this.selectedCustomers1.includes(c));
+        this.customers1 = this.customers1.filter((c) => !this.selectedCustomers1.includes(c));
         this.selectedCustomers1 = [];
         console.log('Deleted selected customers');
     }
 
     exportCSV() {
-        this.tableComponent?.exportCSV();
+        // this.tableComponent?.exportCSV();
     }
 
     onSort() {

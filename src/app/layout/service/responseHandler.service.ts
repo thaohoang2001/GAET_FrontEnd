@@ -14,12 +14,12 @@ import { LoadingService } from './loading.service';
 import { ApiOptions, BaseResponse } from '../../utils/res/app.response';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class ResponseHandlerService {
-  private messageService = inject(MessageService);
-  private loadingService = inject(LoadingService);
+  // private messageService = inject(MessageService);
 
+  private loadingService = inject(LoadingService);
   public handleApiCall<T>(
     observable: Observable<BaseResponse<T>>,
     options: ApiOptions<T> = {}
@@ -33,7 +33,7 @@ export class ResponseHandlerService {
       showSpinner: true,
       spinnerId: 'global',
       retry: {
-        count: 3,
+        count: 3, 
         delay: 1000,
         maxRetries: 3,
         retryCondition: (error: unknown) => {
@@ -50,36 +50,37 @@ export class ResponseHandlerService {
       onError: (error: unknown) => {
         if (error instanceof HttpErrorResponse) {
           if (error.status === 403) {
-            this.messageService.add({
-              severity: 'error',
-              summary: "Permission Denied",
-              detail: "You don't have permission to perform this action"
-            });
+              // this.showMessage.showToast.success('Thành công', 'Lấy danh sách sản phẩm');
+            // this.messageService.add({
+            //   severity: 'error',
+            //   summary: "Permission Denied",
+            //   detail: "You don't have permission to perform this action"
+            // });
           } else if (error.status === 409) {
-            this.messageService.add({
-              severity: 'warn',
-              summary: "Duplicate Entry",
-              detail: "This item already exists"
-            });
+            // this.messageService.add({
+            //   severity: 'warn',
+            //   summary: "Duplicate Entry",
+            //   detail: "This item already exists"
+            // });
           } else if (error.status === 400) {
-            this.messageService.add({
-              severity: 'error',
-              summary: "Error",
-              detail: error.error?.message || "Bad request"
-            });
+            // this.messageService.add({
+            //   severity: 'error',
+            //   summary: "Error",
+            //   detail: error.error?.message || "Bad request"
+            // });
           } else {
-            this.messageService.add({
-              severity: 'error',
-              summary: "Error",
-              detail: "An unexpected error occurred: " + (error.error?.message || error.message)
-            });
+            // this.messageService.add({
+            //   severity: 'error',
+            //   summary: "Error",
+            //   detail: "An unexpected error occurred: " + (error.error?.message || error.message)
+            // });
           }
         } else if (error instanceof Error) {
-          this.messageService.add({
-            severity: 'error',
-            summary: "Error",
-            detail: error.message
-          });
+          // this.messageService.add({
+          //   severity: 'error',
+          //   summary: "Error",
+          //   detail: error.message
+          // });
         }
       }
     };
@@ -111,13 +112,13 @@ export class ResponseHandlerService {
 
       // Handle success response
       tap((response: BaseResponse<T>) => {
-        if (response.code === HttpStatusCode.Ok) {
+        if (response.status) {
           if (showSuccessMessage) {
-            this.messageService.add({
-              severity: 'success',
-              summary: "Success",
-              detail: successMessage ?? "Operation completed successfully"
-            });
+            // this.messageService.add({
+            //   severity: 'success',
+            //   summary: "Success",
+            //   detail: successMessage ?? "Operation completed successfully"
+            // });
           }
           if (mergedOptions.onSuccess) {
             mergedOptions.onSuccess(response.data);
@@ -145,11 +146,11 @@ export class ResponseHandlerService {
 
             if (shouldRetry) {
               // Show retry notification
-              this.messageService.add({
-                severity: 'info',
-                summary: "Retrying",
-                detail: `Attempt ${retryAttempt} of ${retry?.maxRetries ?? 3}`
-              });
+              // this.messageService.add({
+              //   severity: 'info',
+              //   summary: "Retrying",
+              //   detail: `Attempt ${retryAttempt} of ${retry?.maxRetries ?? 3}`
+              // });
 
               // Delay between retries
               return timer((retry?.delay ?? 2000) * retryAttempt);
@@ -176,11 +177,11 @@ export class ResponseHandlerService {
             }
           }
 
-          this.messageService.add({
-            severity: 'error',
-            summary: "Error",
-            detail: errorMsg
-          });
+          // this.messageService.add({
+          //   severity: 'error',
+          //   summary: "Error",
+          //   detail: errorMsg
+          // });
         }
 
         if (mergedOptions.onError) {

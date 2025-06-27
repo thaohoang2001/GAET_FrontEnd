@@ -71,6 +71,8 @@ import { TreeTableModule } from 'primeng/treetable';
 import { InputIconModule } from 'primeng/inputicon';
 import { IconFieldModule } from 'primeng/iconfield';
 import { SelectModule } from 'primeng/select';
+import { FluidModule } from 'primeng/fluid';
+import { TextareaModule } from 'primeng/textarea';
 
 export const SHARED_PRIMENG_MODULES = [
   AccordionModule,
@@ -91,6 +93,7 @@ export const SHARED_PRIMENG_MODULES = [
   ColorPickerModule,
   ConfirmDialogModule,
   ContextMenuModule,
+  TextareaModule,
   DataViewModule,
   DialogModule,
   DividerModule,
@@ -98,6 +101,7 @@ export const SHARED_PRIMENG_MODULES = [
   DynamicDialogModule,
   FieldsetModule,
   FileUploadModule,
+  FluidModule,
   GalleriaModule,
   ImageModule,
   InplaceModule,

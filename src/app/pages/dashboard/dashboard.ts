@@ -5,6 +5,7 @@ import { StatsWidget } from './components/statswidget';
 import { RecentSalesWidget } from './components/recentsaleswidget';
 import { BestSellingWidget } from './components/bestsellingwidget';
 import { RevenueStreamWidget } from './components/revenuestreamwidget';
+import { MessageService } from 'primeng/api';
 
 @Component({
     selector: 'app-dashboard',
@@ -26,8 +27,6 @@ import { RevenueStreamWidget } from './components/revenuestreamwidget';
 export class Dashboard {
     constructor(private loadingService:LoadingService){
         this.loadingService.show()
-        setTimeout(() => {
         this.loadingService.hide()
-        }, 2000);
     }
 }
