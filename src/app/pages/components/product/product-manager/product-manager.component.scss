@@ -1,0 +1,47 @@
+:host ::v-deep {
+    .p-datatable {
+        .p-datatable-thead > tr > th {
+            background-color: #f8fafc;
+            color: #64748b;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 0.75rem 1rem;
+        }
+
+        .p-datatable-tbody > tr > td {
+            padding: 0.75rem 1rem;
+            color: #334155;
+        }
+    }
+
+    .p-tag {
+        border-radius: 4px;
+        padding: 0.2rem 0.5rem;
+        font-weight: 600;
+        font-size: 0.7rem;
+    }
+
+    .p-button.p-button-sm {
+        padding: 0.5rem 0.75rem;
+        font-size: 0.875rem;
+    }
+
+    .p-inputtext {
+        font-size: 0.875rem;
+    }
+
+    .p-select {
+        .p-select-label {
+            font-size: 0.875rem;
+            padding: 0.5rem 0.75rem;
+        }
+    }
+}
+
+.p-button-xs {
+    height: 1.75rem;
+    padding: 0 0.5rem !important;
+    font-size: 0.75rem !important;
+}

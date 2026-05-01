@@ -9,6 +9,7 @@ import { ButtonModule } from 'primeng/button';
 import { CalendarModule } from 'primeng/calendar';
 import { CardModule } from 'primeng/card';
 import { CarouselModule } from 'primeng/carousel';
+import { ChartModule } from 'primeng/chart';
 import { CascadeSelectModule } from 'primeng/cascadeselect';
 import { CheckboxModule } from 'primeng/checkbox';
 import { ChipsModule } from 'primeng/chips';
@@ -87,6 +88,7 @@ export const SHARED_PRIMENG_MODULES = [
   CalendarModule,
   CardModule,
   CarouselModule,
+  ChartModule,
   CascadeSelectModule,
   CheckboxModule,
   ChipsModule,

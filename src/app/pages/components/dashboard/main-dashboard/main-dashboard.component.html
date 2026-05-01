@@ -1,0 +1,132 @@
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <i class="pi pi-home page-icon"></i>
+  <h2 class="page-title">Trang chủ</h2>
+</div>
+
+<!-- TOP SLIDER BANNER -->
+<div class="dashboard-slider">
+  <p-carousel [value]="bannerImages" [numVisible]="1" [numScroll]="1" [circular]="true" [autoplayInterval]="5000"
+    [showIndicators]="false">
+    <ng-template let-image pTemplate="item">
+      <div class="slider-item">
+        <img [src]="image.src" [alt]="image.alt" class="slider-image" />
+      </div>
+    </ng-template>
+  </p-carousel>
+</div>
+
+<!-- CONTENT AREA -->
+<div class="content-area">
+
+  <!-- SINGLE UNIFIED FRAME -->
+  <div class="card dashboard-unified-frame">
+    <div class="dashboard-grid">
+
+      <!-- LEFT COLUMN: USER OVERVIEW -->
+      <div class="dashboard-col left-col">
+        <div class="col-header">
+          <h3 class="col-title">TỔNG QUAN NGƯỜI DÙNG</h3>
+          <a href="javascript:void(0)" class="view-link">Xem chi tiết <i class="pi pi-angle-right"></i></a>
+        </div>
+
+        <div class="col-body">
+          <!-- KPI ROW -->
+          <div class="internal-kpi-grid">
+            <!-- Total Users -->
+            <div class="mini-kpi-card kpi-blue">
+              <div class="mini-kpi-icon-wrap">
+                <i class="pi pi-users"></i>
+              </div>
+              <div class="mini-kpi-info">
+                <p class="mini-kpi-value">128</p>
+                <p class="mini-kpi-label">Tổng người dùng</p>
+                <p class="mini-kpi-trend trend-up">
+                  <i class="pi pi-caret-up"></i>
+                  <span>12 so với tháng trước</span>
+                </p>
+              </div>
+            </div>
+
+            <!-- Active Users -->
+            <div class="mini-kpi-card kpi-green">
+              <div class="mini-kpi-icon-wrap">
+                <i class="pi pi-user-edit"></i>
+              </div>
+              <div class="mini-kpi-info">
+                <p class="mini-kpi-value">98</p>
+                <p class="mini-kpi-label">Người dùng hoạt động</p>
+                <p class="mini-kpi-trend trend-up">
+                  <i class="pi pi-caret-up"></i>
+                  <span>8 so với tháng trước</span>
+                </p>
+              </div>
+            </div>
+
+            <!-- Inactive Users -->
+            <div class="mini-kpi-card kpi-orange">
+              <div class="mini-kpi-icon-wrap">
+                <i class="pi pi-user-minus"></i>
+              </div>
+              <div class="mini-kpi-info">
+                <p class="mini-kpi-value">22</p>
+                <p class="mini-kpi-label">Người dùng chưa hoạt động</p>
+                <p class="mini-kpi-trend trend-down">
+                  <i class="pi pi-caret-down"></i>
+                  <span>3 so với tháng trước</span>
+                </p>
+              </div>
+            </div>
+
+            <!-- Locked Users -->
+            <div class="mini-kpi-card kpi-purple">
+              <div class="mini-kpi-icon-wrap">
+                <i class="pi pi-shield"></i>
+              </div>
+              <div class="mini-kpi-info">
+                <p class="mini-kpi-value">5</p>
+                <p class="mini-kpi-label">Đang bị khóa</p>
+                <p class="mini-kpi-trend trend-neutral">
+                  <span>— Không đổi</span>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN: SYSTEM LOGS -->
+      <div class="dashboard-col right-col">
+        <div class="col-header">
+          <h3 class="col-title">NHẬT KÝ HỆ THỐNG</h3>
+          <a [routerLink]="['/system/logs']" class="view-link cursor-pointer">Xem tất cả <i class="pi pi-angle-right"></i></a>
+        </div>
+
+        <div class="col-body p-0">
+          <p-table [value]="logs.slice(0, 5)" styleClass="logs-table-pixel" [scrollable]="true">
+            <ng-template pTemplate="header">
+              <tr>
+                <th>Thời gian</th>
+                <th>Người dùng</th>
+                <th>Hành động</th>
+                <th>Đối tượng</th>
+                <th>Địa chỉ IP</th>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-log>
+              <tr>
+                <td class="cell-data">{{ log.time }}</td>
+                <td class="cell-data font-bold">{{ log.user }}</td>
+                <td class="cell-data">{{ log.action }}</td>
+                <td class="cell-data">{{ log.target }}</td>
+                <td class="cell-data text-muted">{{ log.ip }}</td>
+              </tr>
+            </ng-template>
+          </p-table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>

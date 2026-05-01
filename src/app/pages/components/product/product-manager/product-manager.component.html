@@ -1,0 +1,130 @@
+<div class="p-6 bg-slate-50 min-h-screen">
+    <!-- Header Info -->
+    <div class="flex items-center justify-between mb-6">
+        <div class="flex items-center gap-3 text-slate-600 bg-blue-50 p-3 rounded-lg border border-blue-100 flex-1 mr-4">
+            <i class="pi pi-info-circle text-blue-500 text-xl"></i>
+            <span class="text-sm font-medium">Quản lý danh mục sản phẩm trong hệ thống. Thêm mới, chỉnh sửa, cập nhật thông tin sản phẩm.</span>
+        </div>
+        <div class="flex gap-2">
+            <p-button label="Thêm sản phẩm" icon="pi pi-plus" severity="primary" class="p-button-sm"></p-button>
+            <p-button label="Import file" icon="pi pi-upload" severity="secondary" outlined class="p-button-sm"></p-button>
+            <p-button label="Xuất dữ liệu" icon="pi pi-download" severity="secondary" outlined class="p-button-sm"></p-button>
+        </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100 mb-6">
+        <div class="grid grid-cols-1 md:grid-cols-4 lg:grid-cols-6 gap-4 items-end">
+            <div class="lg:col-span-1">
+                <p-iconfield iconPosition="left">
+                    <p-inputicon class="pi pi-search"></p-inputicon>
+                    <input type="text" pInputText placeholder="Tìm kiếm sản phẩm..." class="w-full" [(ngModel)]="searchValue" />
+                </p-iconfield>
+            </div>
+            <div>
+                <label class="block text-xs font-bold text-slate-500 mb-1">Danh mục</label>
+                <p-select [options]="categories" [(ngModel)]="selectedCategory" optionLabel="label" placeholder="Tất cả" class="w-full"></p-select>
+            </div>
+            <div>
+                <label class="block text-xs font-bold text-slate-500 mb-1">Trạng thái</label>
+                <p-select [options]="statuses" [(ngModel)]="selectedStatus" optionLabel="label" placeholder="Tất cả" class="w-full"></p-select>
+            </div>
+            <div>
+                <label class="block text-xs font-bold text-slate-500 mb-1">Đơn vị tính</label>
+                <p-select [options]="units" [(ngModel)]="selectedUnit" optionLabel="label" placeholder="Tất cả" class="w-full"></p-select>
+            </div>
+            <div class="flex gap-2">
+                <p-button label="Lọc" icon="pi pi-filter" severity="primary" class="flex-1"></p-button>
+                <p-button label="Đặt lại" icon="pi pi-refresh" severity="secondary" outlined class="flex-1"></p-button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sync Jobs Section -->
+    <div class="mb-6">
+        <div class="flex items-center gap-2 mb-3">
+            <h2 class="text-blue-600 font-bold uppercase tracking-wider text-sm">Job đồng bộ dữ liệu</h2>
+            <i class="pi pi-sync text-blue-400 cursor-pointer hover:rotate-180 transition-transform duration-500"></i>
+        </div>
+        <div class="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden">
+            <p-table [value]="syncJobs" styleClass="p-datatable-sm p-datatable-gridlines">
+                <ng-template pTemplate="header">
+                    <tr class="bg-slate-50">
+                        <th class="text-slate-500 font-bold text-xs uppercase">Tên job</th>
+                        <th class="text-slate-500 font-bold text-xs uppercase">Tần suất</th>
+                        <th class="text-slate-500 font-bold text-xs uppercase">Trạng thái</th>
+                        <th class="text-slate-500 font-bold text-xs uppercase">Lần chạy gần nhất</th>
+                        <th class="text-slate-500 font-bold text-xs uppercase">Kết quả lần chạy gần nhất</th>
+                        <th class="text-slate-500 font-bold text-xs uppercase text-center">Thao tác</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-job>
+                    <tr class="text-sm">
+                        <td class="font-medium text-slate-700">{{ job.name }}</td>
+                        <td class="text-slate-600">{{ job.frequency }}</td>
+                        <td>
+                            <p-tag [value]="job.status" [severity]="getSeverity(job.status)" class="text-xs"></p-tag>
+                        </td>
+                        <td class="text-slate-600">{{ job.lastRun }}</td>
+                        <td>
+                            <div class="flex items-center gap-2">
+                                <i class="pi" [ngClass]="job.resultStatus === 'success' ? 'pi-check-circle text-green-500' : 'pi-exclamation-triangle text-orange-500'"></i>
+                                <span [ngClass]="job.resultStatus === 'success' ? 'text-green-600' : 'text-orange-600'">{{ job.result }}</span>
+                            </div>
+                        </td>
+                        <td class="text-center">
+                            <p-button label="Xem log" severity="secondary" [outlined]="true" size="small" class="p-button-xs"></p-button>
+                        </td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+
+    <!-- Product List Section -->
+    <div>
+        <div class="flex items-center gap-2 mb-3">
+            <h2 class="text-blue-600 font-bold uppercase tracking-wider text-sm">Danh sách sản phẩm</h2>
+        </div>
+        <div class="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden">
+            <p-table [value]="products" [paginator]="true" [rows]="10" [showCurrentPageReport]="true"
+                currentPageReportTemplate="Hiển thị {first} - {last} trong tổng số {totalRecords} sản phẩm"
+                [rowsPerPageOptions]="[10, 20, 50]" styleClass="p-datatable-sm p-datatable-gridlines">
+                <ng-template pTemplate="header">
+                    <tr class="bg-slate-50">
+                        <th style="width: 3rem" class="text-slate-500 font-bold text-xs uppercase text-center">#</th>
+                        <th class="text-slate-500 font-bold text-xs uppercase">Mã sản phẩm</th>
+                        <th class="text-slate-500 font-bold text-xs uppercase">Tên sản phẩm</th>
+                        <th class="text-slate-500 font-bold text-xs uppercase">Danh mục</th>
+                        <th class="text-slate-500 font-bold text-xs uppercase">Đơn vị tính</th>
+                        <th class="text-slate-500 font-bold text-xs uppercase text-right">Giá chuẩn (VND)</th>
+                        <th class="text-slate-500 font-bold text-xs uppercase">Trạng thái</th>
+                        <th class="text-slate-500 font-bold text-xs uppercase">Ngày cập nhật</th>
+                        <th class="text-slate-500 font-bold text-xs uppercase text-center">Thao tác</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-product let-i="rowIndex">
+                    <tr class="text-sm">
+                        <td class="text-center text-slate-500">{{ i + 1 }}</td>
+                        <td class="font-medium text-slate-700">{{ product.code }}</td>
+                        <td class="text-slate-700">{{ product.name }}</td>
+                        <td class="text-slate-600">{{ product.category }}</td>
+                        <td class="text-slate-600">{{ product.unit }}</td>
+                        <td class="text-right font-medium text-slate-700">{{ product.price | number }}</td>
+                        <td>
+                            <p-tag [value]="product.status" [severity]="getSeverity(product.status)" class="text-xs"></p-tag>
+                        </td>
+                        <td class="text-slate-500">{{ product.updatedDate }}</td>
+                        <td>
+                            <div class="flex justify-center gap-2">
+                                <p-button icon="pi pi-eye" severity="secondary" [rounded]="true" [text]="true" size="small"></p-button>
+                                <p-button icon="pi pi-pencil" severity="info" [rounded]="true" [text]="true" size="small"></p-button>
+                                <p-button icon="pi pi-trash" severity="danger" [rounded]="true" [text]="true" size="small"></p-button>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>

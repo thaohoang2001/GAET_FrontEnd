@@ -1,0 +1,176 @@
+<div class="login-container">
+
+  <!-- Animated background dots -->
+  <div style="position:absolute;inset:0;overflow:hidden;pointer-events:none;">
+    <div class="animated-dot" style="top:10%;left:8%;width:8px;height:8px;animation-delay:0s;"></div>
+    <div class="animated-dot" style="top:20%;left:15%;width:12px;height:12px;animation-delay:1s;"></div>
+    <div class="animated-dot" style="top:35%;right:10%;width:6px;height:6px;animation-delay:0.5s;"></div>
+    <div class="animated-dot" style="bottom:25%;left:12%;width:10px;height:10px;animation-delay:1.5s;"></div>
+    <div class="animated-dot" style="bottom:15%;right:8%;width:14px;height:14px;animation-delay:0.8s;"></div>
+    <div class="animated-dot" style="top:50%;right:20%;width:5px;height:5px;animation-delay:1.2s;"></div>
+  </div>
+
+  <div class="main-wrapper">
+
+    <!-- ===== LEFT SECTION ===== -->
+    <div class="left-section">
+
+      <!-- Logo box -->
+      <div class="logo-wrapper">
+        <div class="logo-box">
+          <img src="images/logoLogin.png" alt="Logo" class="logo-img">
+        </div>
+      </div>
+
+      <!-- Brand name -->
+      <h1 class="brand-name">GAET</h1>
+      <p class="brand-subtitle">Tổng công ty GAET</p>
+
+      <!-- Main slogan -->
+      <h2 class="main-slogan">
+        Hệ thống quản lý báo cáo<br />và dữ liệu vận hành
+      </h2>
+
+      <!-- Divider with star -->
+      <div class="divider-row">
+        <div class="divider-line"></div>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="white">
+          <path
+            d="M12 2L15.09 10.26H23.77L17.13 15.57L20.16 23.83L12 18.46L3.84 23.83L6.87 15.57L0.22 10.26H8.91L12 2Z" />
+        </svg>
+        <div class="divider-line"></div>
+      </div>
+
+      <!-- Tagline -->
+      <p class="tagline">An toàn - Chính xác - Hiệu quả</p>
+    </div>
+
+    <!-- ===== RIGHT SECTION ===== -->
+    <div class="right-section">
+      <div class="login-card">
+
+        <!-- Card header -->
+        <div class="card-header">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="#1d4ed8">
+            <path
+              d="M12 1C8.676 1 6 3.676 6 7v1H4c-1.1 0-2 .9-2 2v11c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2h-2V7c0-3.324-2.676-6-6-6zm0 2c2.276 0 4 1.724 4 4v1H8V7c0-2.276 1.724-4 4-4zm0 9c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2z" />
+          </svg>
+          <span class="card-title">Đăng nhập hệ thống</span>
+        </div>
+
+        <!-- Form -->
+        <form [formGroup]="loginForm" (ngSubmit)="onLogin()">
+          <!-- Email -->
+          <div class="form-group">
+            <label class="field-label">Email / tên đăng nhập</label>
+            <div class="input-wrapper">
+              <span class="input-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6h16v2z" />
+                </svg>
+              </span>
+              <input type="email" formControlName="email" class="form-input" [class.is-invalid]="loginForm.get('email')?.invalid && (loginForm.get('email')?.dirty || loginForm.get('email')?.touched)" placeholder="Nhập email hoặc tên đăng nhập" />
+            </div>
+            <div *ngIf="loginForm.get('email')?.invalid && (loginForm.get('email')?.dirty || loginForm.get('email')?.touched)" class="error-message">
+              <small *ngIf="loginForm.get('email')?.errors?.['required']">Vui lòng nhập email hoặc tên đăng nhập</small>
+              <small *ngIf="loginForm.get('email')?.errors?.['email']">Định dạng email không hợp lệ</small>
+            </div>
+          </div>
+
+          <!-- Password -->
+          <div class="form-group">
+            <label class="field-label">Mật khẩu</label>
+            <div class="input-wrapper">
+              <span class="input-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z" />
+                </svg>
+              </span>
+              <input [type]="showPassword() ? 'text' : 'password'" formControlName="password" class="form-input has-right-icon" [class.is-invalid]="loginForm.get('password')?.invalid && (loginForm.get('password')?.dirty || loginForm.get('password')?.touched)" placeholder="Nhập mật khẩu" />
+              <button pButton type="button" class="eye-toggle p-button-text p-button-plain" (click)="togglePasswordVisibility()">
+                <!-- Eye Show Icon -->
+                <svg *ngIf="!showPassword()" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z" />
+                </svg>
+                <!-- Eye Hide Icon -->
+                <svg *ngIf="showPassword()" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M12 7c2.76 0 5 2.24 5 5 0 .65-.13 1.26-.36 1.83l2.92 2.92c1.51-1.26 2.7-2.89 3.43-4.75-1.73-4.39-6-7.5-11-7.5-1.4 0-2.74.25-3.98.7l2.16 2.16C10.74 7.13 11.35 7 12 7zM2 4.27l2.28 2.28.46.46A11.804 11.804 0 001 12c1.73 4.39 6 7.5 11 7.5 1.55 0 3.03-.3 4.38-.84l.42.42L19.73 22 21 20.73 3.27 3 2 4.27zM7.53 9.8l1.55 1.55c-.05.21-.08.43-.08.65 0 1.66 1.34 3 3 3 .22 0 .44-.03.65-.08l1.55 1.55c-.67.33-1.41.53-2.2.53-2.76 0-5-2.24-5-5 0-.79.2-1.53.53-2.2zm4.31-.78l2.56 2.56c-2.42.56-4.32-1.34-2.56-2.56z" />
+                </svg>
+              </button>
+            </div>
+            <div *ngIf="loginForm.get('password')?.invalid && (loginForm.get('password')?.dirty || loginForm.get('password')?.touched)" class="error-message">
+              <small *ngIf="loginForm.get('password')?.errors?.['required']">Vui lòng nhập mật khẩu</small>
+              <small *ngIf="loginForm.get('password')?.errors?.['minlength']">Mật khẩu phải có ít nhất 6 ký tự</small>
+            </div>
+            <div class="forgot-row">
+              <a href="#" class="forgot-link">Quên mật khẩu?</a>
+            </div>
+          </div>
+
+          <!-- Remember me -->
+          <div class="remember-row">
+            <input type="checkbox" id="rememberMe" [checked]="rememberMe()" (change)="toggleRememberMe()" class="remember-checkbox" />
+            <label for="rememberMe" class="remember-label">Ghi nhớ đăng nhập</label>
+          </div>
+
+          <!-- Login button -->
+          <button pButton type="submit" class="login-btn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5">
+              <path d="M13 5l7 7m0 0l-7 7m7-7H6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            Đăng nhập
+          </button>
+        </form>
+
+        <!-- OR divider -->
+        <div class="or-divider">
+          <div class="or-line"></div>
+          <span class="or-text">HOẶC</span>
+          <div class="or-line"></div>
+        </div>
+
+        <!-- Support cards -->
+        <div class="support-grid">
+          <a href="#" class="support-card">
+            <div class="support-card-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="#1d4ed8">
+                <path
+                  d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z" />
+              </svg>
+            </div>
+            <div class="support-card-text">
+              <div class="sc-title">Trung tâm hỗ trợ</div>
+              <div class="sc-sub">Hướng dẫn sử dụng</div>
+            </div>
+          </a>
+          <a href="#" class="support-card">
+            <div class="support-card-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="#1d4ed8">
+                <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z" />
+              </svg>
+            </div>
+            <div class="support-card-text">
+              <div class="sc-title">Bảo mật hệ thống</div>
+              <div class="sc-sub">Chính sách dữ liệu</div>
+            </div>
+          </a>
+        </div>
+
+        <!-- Card footer -->
+        <div class="card-footer">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="#1d4ed8">
+            <path
+              d="M12 1C6.48 1 2 5.48 2 12s4.48 11 10 11 10-4.48 10-11S17.52 1 12 1zm0 20c-4.97 0-9-4.03-9-9s4.03-9 9-9 9 4.03 9 9-4.03 9-9 9z" />
+          </svg>
+          <span class="footer-text">© 2024 Tổng công ty GAET. All rights reserved.</span>
+        </div>
+      </div>
+    </div>
+    <!-- END RIGHT SECTION -->
+
+  </div>
+</div>

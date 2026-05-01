@@ -18,9 +18,6 @@ import { LoadingService } from '../service/loading.service';
             <button class="layout-menu-button layout-topbar-action" (click)="layoutService.onMenuToggle()">
                 <i class="pi pi-bars"></i>
             </button>
-            <a class="layout-topbar-logo" routerLink="/">
-                <span>Angular v19</span>
-            </a>
         </div>
 
         <div class="layout-topbar-actions">
@@ -64,7 +61,7 @@ export class AppTopbar {
     items!: MenuItem[];
 
     constructor(public layoutService: LayoutService,
-        private loadingService:LoadingService
+        private loadingService: LoadingService
     ) {
         this.items = [
 

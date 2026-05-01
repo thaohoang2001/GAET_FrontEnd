@@ -1,0 +1,89 @@
+<div class="p-6 bg-slate-50 min-h-screen">
+    <!-- Header Info -->
+    <div class="flex items-center justify-between mb-6">
+        <div class="flex items-center gap-3 text-slate-600 bg-blue-50 p-3 rounded-lg border border-blue-100 flex-1 mr-4">
+            <i class="pi pi-info-circle text-blue-500 text-xl"></i>
+            <span class="text-sm font-medium">Quản lý tài khoản người dùng, phân quyền và trạng thái hoạt động trong hệ thống.</span>
+        </div>
+        <div>
+            <p-button label="Thêm tài khoản" icon="pi pi-plus" severity="primary" class="p-button-sm"></p-button>
+        </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100 mb-6">
+        <div class="grid grid-cols-1 md:grid-cols-4 lg:grid-cols-6 gap-4 items-end">
+            <div class="lg:col-span-1">
+                <p-iconfield iconPosition="left">
+                    <p-inputicon class="pi pi-search"></p-inputicon>
+                    <input type="text" pInputText placeholder="Tìm kiếm tài khoản..." class="w-full" [(ngModel)]="searchValue" />
+                </p-iconfield>
+            </div>
+            <div>
+                <label class="block text-xs font-bold text-slate-500 mb-1">Vai trò</label>
+                <p-select [options]="roles" [(ngModel)]="selectedRole" optionLabel="label" placeholder="Tất cả" class="w-full"></p-select>
+            </div>
+            <div>
+                <label class="block text-xs font-bold text-slate-500 mb-1">Trạng thái</label>
+                <p-select [options]="statuses" [(ngModel)]="selectedStatus" optionLabel="label" placeholder="Tất cả" class="w-full"></p-select>
+            </div>
+            <div>
+                <label class="block text-xs font-bold text-slate-500 mb-1">Chi nhánh</label>
+                <p-select [options]="branches" [(ngModel)]="selectedBranch" optionLabel="label" placeholder="Tất cả" class="w-full"></p-select>
+            </div>
+            <div class="flex gap-2">
+                <p-button label="Lọc" icon="pi pi-filter" severity="primary" class="flex-1"></p-button>
+                <p-button label="Đặt lại" icon="pi pi-refresh" severity="secondary" outlined class="flex-1"></p-button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Account List Table -->
+    <div class="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden">
+        <p-table [value]="accounts" [paginator]="true" [rows]="10" [showCurrentPageReport]="true"
+            currentPageReportTemplate="Hiển thị {first} - {last} trong tổng số {totalRecords} tài khoản"
+            [rowsPerPageOptions]="[10, 20, 50]" styleClass="p-datatable-sm p-datatable-gridlines">
+            <ng-template pTemplate="header">
+                <tr class="bg-slate-50">
+                    <th style="width: 3rem" class="text-slate-500 font-bold text-xs uppercase text-center">#</th>
+                    <th class="text-slate-500 font-bold text-xs uppercase">Họ và tên</th>
+                    <th class="text-slate-500 font-bold text-xs uppercase">Tên đăng nhập</th>
+                    <th class="text-slate-500 font-bold text-xs uppercase">Email</th>
+                    <th class="text-slate-500 font-bold text-xs uppercase">Vai trò</th>
+                    <th class="text-slate-500 font-bold text-xs uppercase">Chi nhánh</th>
+                    <th class="text-slate-500 font-bold text-xs uppercase">Trạng thái</th>
+                    <th class="text-slate-500 font-bold text-xs uppercase">Ngày tạo</th>
+                    <th class="text-slate-500 font-bold text-xs uppercase text-center">Thao tác</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-account let-i="rowIndex">
+                <tr class="text-sm">
+                    <td class="text-center text-slate-500">{{ i + 1 }}</td>
+                    <td>
+                        <div class="flex items-center gap-3">
+                            <p-avatar [label]="account.initial" shape="circle" [styleClass]="account.color"></p-avatar>
+                            <span class="font-medium text-slate-700">{{ account.name }}</span>
+                        </div>
+                    </td>
+                    <td class="text-slate-600">{{ account.username }}</td>
+                    <td class="text-slate-600">{{ account.email }}</td>
+                    <td>
+                        <p-tag [value]="account.role" [severity]="getRoleSeverity(account.role)" class="text-xs"></p-tag>
+                    </td>
+                    <td class="text-slate-600">{{ account.branch }}</td>
+                    <td>
+                        <p-tag [value]="account.status" [severity]="getStatusSeverity(account.status)" class="text-xs"></p-tag>
+                    </td>
+                    <td class="text-slate-500">{{ account.date }}</td>
+                    <td>
+                        <div class="flex justify-center gap-2">
+                            <p-button icon="pi pi-eye" severity="secondary" [rounded]="true" [text]="true" size="small"></p-button>
+                            <p-button icon="pi pi-pencil" severity="info" [rounded]="true" [text]="true" size="small"></p-button>
+                            <p-button icon="pi pi-trash" severity="danger" [rounded]="true" [text]="true" size="small"></p-button>
+                        </div>
+                    </td>
+                </tr>
+            </ng-template>
+        </p-table>
+    </div>
+</div>

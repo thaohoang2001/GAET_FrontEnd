@@ -32,7 +32,7 @@ export function JwtInterceptor(
       // Xử lý lỗi 401 Unauthorized
       if (error.status === 401) {
         authService.logout();
-        router.navigate(['/auth/login']);
+        router.navigate(['/login']);
       }
       // Xử lý lỗi 403 Forbidden
       if (error.status === 403) {

@@ -1,0 +1,93 @@
+<div class="p-6 bg-slate-50 min-h-screen">
+    <!-- Header Info -->
+    <div class="flex items-center justify-between mb-6">
+        <div class="flex items-center gap-3 text-slate-600 bg-blue-50 p-3 rounded-lg border border-blue-100 flex-1 mr-4">
+            <i class="pi pi-info-circle text-blue-500 text-xl"></i>
+            <span class="text-sm font-medium">Theo dõi tất cả các hoạt động được thực hiện trên hệ thống.</span>
+        </div>
+        <div>
+            <p-button label="Export Excel" icon="pi pi-download" severity="secondary" outlined class="p-button-sm"></p-button>
+        </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100 mb-6">
+        <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-7 gap-4 items-end">
+            <div class="lg:col-span-1">
+                <label class="block text-xs font-bold text-slate-500 mb-1 opacity-0">Tìm kiếm</label>
+                <p-iconfield iconPosition="left">
+                    <p-inputicon class="pi pi-search"></p-inputicon>
+                    <input type="text" pInputText placeholder="Tìm kiếm hoạt động..." class="w-full" [(ngModel)]="searchValue" />
+                </p-iconfield>
+            </div>
+            <div>
+                <label class="block text-xs font-bold text-slate-500 mb-1">Thời gian</label>
+                <p-datepicker [(ngModel)]="dateRange" selectionMode="range" [showIcon]="true" placeholder="01/06/2026 - 01/06/2026" class="w-full"></p-datepicker>
+            </div>
+            <div>
+                <label class="block text-xs font-bold text-slate-500 mb-1">Người thực hiện</label>
+                <p-select [options]="actors" [(ngModel)]="selectedActor" optionLabel="label" placeholder="Tất cả" class="w-full"></p-select>
+            </div>
+            <div>
+                <label class="block text-xs font-bold text-slate-500 mb-1">Hành động</label>
+                <p-select [options]="actions" [(ngModel)]="selectedAction" optionLabel="label" placeholder="Tất cả" class="w-full"></p-select>
+            </div>
+            <div>
+                <label class="block text-xs font-bold text-slate-500 mb-1">Đối tượng</label>
+                <p-select [options]="objects" [(ngModel)]="selectedObject" optionLabel="label" placeholder="Tất cả" class="w-full"></p-select>
+            </div>
+            <div>
+                <label class="block text-xs font-bold text-slate-500 mb-1">Kết quả</label>
+                <p-select [options]="results" [(ngModel)]="selectedResult" optionLabel="label" placeholder="Tất cả" class="w-full"></p-select>
+            </div>
+            <div class="flex gap-2">
+                <p-button label="Lọc" icon="pi pi-filter" severity="primary" class="flex-1"></p-button>
+                <p-button label="Đặt lại" icon="pi pi-refresh" severity="secondary" outlined class="flex-1"></p-button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Activity Log Table -->
+    <div class="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden">
+        <p-table [value]="logs" [paginator]="true" [rows]="10" [showCurrentPageReport]="true"
+            currentPageReportTemplate="Hiển thị {first} - {last} trong tổng số {totalRecords} hoạt động"
+            [rowsPerPageOptions]="[10, 20, 50]" styleClass="p-datatable-sm p-datatable-gridlines">
+            <ng-template pTemplate="header">
+                <tr class="bg-slate-50">
+                    <th style="width: 3rem" class="text-slate-500 font-bold text-xs uppercase text-center">#</th>
+                    <th class="text-slate-500 font-bold text-xs uppercase">Thời gian</th>
+                    <th class="text-slate-500 font-bold text-xs uppercase">Người thực hiện</th>
+                    <th class="text-slate-500 font-bold text-xs uppercase">Hành động</th>
+                    <th class="text-slate-500 font-bold text-xs uppercase">Đối tượng</th>
+                    <th class="text-slate-500 font-bold text-xs uppercase">Mô tả chi tiết</th>
+                    <th class="text-slate-500 font-bold text-xs uppercase">Địa chỉ IP</th>
+                    <th class="text-slate-500 font-bold text-xs uppercase">Kết quả</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-log let-i="rowIndex">
+                <tr class="text-sm">
+                    <td class="text-center text-slate-500">{{ i + 1 }}</td>
+                    <td class="text-slate-600 whitespace-nowrap">{{ log.time }}</td>
+                    <td>
+                        <div class="flex items-center gap-2">
+                            <p-avatar [label]="log.initial" shape="circle" [styleClass]="log.color"></p-avatar>
+                            <span class="font-medium text-slate-700 whitespace-nowrap">{{ log.actor }}</span>
+                        </div>
+                    </td>
+                    <td>
+                        <p-tag [value]="log.action" [severity]="getActionSeverity(log.action)" class="text-xs"></p-tag>
+                    </td>
+                    <td class="text-slate-600">{{ log.object }}</td>
+                    <td class="text-slate-600">{{ log.description }}</td>
+                    <td class="text-slate-500 font-mono text-xs">{{ log.ip }}</td>
+                    <td>
+                        <div class="flex items-center gap-2">
+                            <i class="pi pi-check-circle text-green-500"></i>
+                            <span class="text-green-600 font-medium">{{ log.result }}</span>
+                        </div>
+                    </td>
+                </tr>
+            </ng-template>
+        </p-table>
+    </div>
+</div>

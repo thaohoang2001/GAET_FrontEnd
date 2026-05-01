@@ -1,0 +1,115 @@
+<div class="revenue-dashboard">
+  <!-- HEADER ROW -->
+  <div class="header-row">
+    <div class="header-title-wrap">
+      <h1 class="main-title">SẢN LƯỢNG & DOANH THU VLN</h1>
+      <p class="subtitle">Cập nhật đến: Thứ Bảy, 30/05/2026</p>
+    </div>
+    <div class="header-actions">
+      <p-calendar [(ngModel)]="dateRange" selectionMode="range" [readonlyInput]="true" [showIcon]="true"
+        placeholder="01/01/2026 - 30/05/2026" styleClass="header-calendar"></p-calendar>
+      <p-button icon="pi pi-filter" styleClass="btn-filter" [outlined]="true"></p-button>
+    </div>
+  </div>
+
+  <!-- KPI ROW -->
+  <div class="kpi-grid">
+    <div *ngFor="let card of kpiCards" class="kpi-card">
+      <div class="kpi-icon-wrap" [ngClass]="card.colorClass">
+        <i [class]="card.iconClass"></i>
+      </div>
+      <div class="kpi-info">
+        <p class="kpi-label">{{ card.label }}</p>
+        <p class="kpi-value">{{ card.value }}</p>
+        <p class="kpi-trend" [ngClass]="{'trend-up': card.trendUp}">
+          <i class="pi" [ngClass]="card.trendUp ? 'pi-caret-up' : 'pi-caret-down'"></i>
+          <span>{{ card.trend }}</span>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECOND ROW (Table + Bar Chart) -->
+  <div class="bottom-grid">
+    <div class="dashboard-panel table-panel">
+      <div class="panel-header">
+        <h3 class="panel-title">Sản lượng và doanh thu theo chi nhánh</h3>
+      </div>
+      <div class="panel-body p-0">
+        <p-table [value]="branchDetails" styleClass="revenue-table" responsiveLayout="scroll">
+          <ng-template pTemplate="header">
+            <tr>
+              <th>Chi nhánh</th>
+              <th class="text-right">Sản lượng (Tấn)</th>
+              <th class="text-right">Doanh thu (B)</th>
+              <th class="text-right">Kế hoạch (B)</th>
+              <th class="text-right">Chênh lệch (B)</th>
+              <th class="text-right">% Chênh lệch</th>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="body" let-item let-last="last">
+            <tr [ngClass]="{'row-total': item.name === 'Khác' && last}">
+              <td class="font-bold text-color">{{ item.name }}</td>
+              <td class="text-right text-color">{{ item.output }}</td>
+              <td class="text-right text-color">{{ item.revenue }}</td>
+              <td class="text-right text-color">{{ item.plan }}</td>
+              <td class="text-right text-color">{{ item.diff }}</td>
+              <td class="text-right text-color">{{ item.diffPercent }}</td>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="footer">
+            <tr class="row-total-footer">
+              <td class="font-bold text-lg">Tổng</td>
+              <td class="text-right font-bold text-lg">12,458.6</td>
+              <td class="text-right font-bold text-lg">842.5</td>
+              <td class="text-right font-bold text-lg">780.0</td>
+              <td class="text-right font-bold text-lg">62.5</td>
+              <td class="text-right font-bold text-lg">8.0%</td>
+            </tr>
+          </ng-template>
+        </p-table>
+      </div>
+    </div>
+
+    <div class="dashboard-panel">
+      <div class="panel-header">
+        <h3 class="panel-title">Doanh thu VLN theo chi nhánh</h3>
+      </div>
+      <div class="panel-body">
+        <p-chart type="bar" [data]="branchBarData" [options]="branchBarOptions"></p-chart>
+      </div>
+    </div>
+  </div>
+
+  <!-- THIRD ROW (3 Charts) -->
+  <div class="middle-grid">
+    <div class="dashboard-panel">
+      <div class="panel-header">
+        <h3 class="panel-title">Sản lượng theo loại VLN</h3>
+      </div>
+      <div class="panel-body">
+        <p-chart type="doughnut" [data]="outputDonutData" [options]="outputDonutOptions"
+          [style]="{'width': '100%'}"></p-chart>
+      </div>
+    </div>
+
+    <div class="dashboard-panel">
+      <div class="panel-header">
+        <h3 class="panel-title">Xu hướng sản lượng và doanh thu VLN</h3>
+      </div>
+      <div class="panel-body">
+        <p-chart type="line" [data]="trendComboData" [options]="trendComboOptions"></p-chart>
+      </div>
+    </div>
+
+    <div class="dashboard-panel">
+      <div class="panel-header">
+        <h3 class="panel-title">Cơ cấu doanh thu theo loại VLN</h3>
+      </div>
+      <div class="panel-body">
+        <p-chart type="doughnut" [data]="revenueDonutData" [options]="revenueDonutOptions"
+          [style]="{'width': '100%'}"></p-chart>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,119 @@
+<div class="revenue-dashboard">
+  <!-- HEADER ROW -->
+  <div class="header-row">
+    <div class="header-title-wrap">
+      <h1 class="main-title">CÔNG NỢ PHẢI THU</h1>
+      <p class="subtitle">Cập nhật đến: Thứ Bảy, 30/05/2026</p>
+    </div>
+    <div class="header-actions">
+      <p-calendar [(ngModel)]="dateRange" selectionMode="range" [readonlyInput]="true" [showIcon]="true"
+        placeholder="01/01/2026 - 30/05/2026" styleClass="header-calendar"></p-calendar>
+      <p-button icon="pi pi-filter" styleClass="btn-filter" [outlined]="true"></p-button>
+    </div>
+  </div>
+
+  <!-- KPI ROW -->
+  <div class="kpi-grid">
+    <div *ngFor="let card of kpiCards" class="kpi-card">
+      <div class="kpi-icon-wrap" [ngClass]="card.colorClass">
+        <i [class]="card.iconClass"></i>
+      </div>
+      <div class="kpi-info">
+        <p class="kpi-label">{{ card.label }}</p>
+        <p class="kpi-value">{{ card.value }}</p>
+        <p class="kpi-trend" [ngClass]="{'trend-up': card.trendUp}">
+          <i class="pi" [ngClass]="card.trendUp ? 'pi-caret-up' : 'pi-caret-down'"></i>
+          <span>{{ card.trend }}</span>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECOND ROW (Aging Bar, Region Donut, Region Horizontal Bar) -->
+  <div class="middle-grid">
+    <div class="dashboard-panel">
+      <div class="panel-header">
+        <h3 class="panel-title">Phân tích tuổi nợ</h3>
+      </div>
+      <div class="panel-body">
+        <p-chart type="bar" [data]="agingBarData" [options]="agingBarOptions"></p-chart>
+      </div>
+    </div>
+
+    <div class="dashboard-panel">
+      <div class="panel-header">
+        <h3 class="panel-title">Cơ cấu nợ theo khu vực</h3>
+      </div>
+      <div class="panel-body">
+        <p-chart type="doughnut" [data]="regionDonutData" [options]="regionDonutOptions"
+          [style]="{'width': '100%'}"></p-chart>
+      </div>
+    </div>
+
+    <div class="dashboard-panel">
+      <div class="panel-header">
+        <h3 class="panel-title">Công nợ theo khu vực</h3>
+      </div>
+      <div class="panel-body">
+        <p-chart type="bar" [data]="regionHorizontalBarData" [options]="regionHorizontalBarOptions"></p-chart>
+      </div>
+    </div>
+  </div>
+
+  <!-- THIRD ROW (Timeline Combo, Top Customers, Trend Line) -->
+  <div class="middle-grid">
+    <div class="dashboard-panel">
+      <div class="panel-header">
+        <h3 class="panel-title">Công nợ theo thời gian</h3>
+      </div>
+      <div class="panel-body">
+        <p-chart type="bar" [data]="timelineComboData" [options]="timelineComboOptions"></p-chart>
+      </div>
+    </div>
+
+    <div class="dashboard-panel table-panel">
+      <div class="panel-header">
+        <h3 class="panel-title">Top 10 khách hàng có công nợ lớn nhất</h3>
+      </div>
+      <div class="panel-body p-0">
+        <p-table [value]="topCustomers" styleClass="revenue-table" responsiveLayout="scroll">
+          <ng-template pTemplate="header">
+            <tr>
+              <th>#</th>
+              <th>Khách hàng</th>
+              <th class="text-right">Tổng công nợ</th>
+              <th class="text-right">Tỷ lệ quá hạn</th>
+              <th class="text-right">DSO</th>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="body" let-item let-i="rowIndex">
+            <tr>
+              <td>{{ i + 1 }}</td>
+              <td class="font-bold text-color">{{ item.name }}</td>
+              <td class="text-right text-color">{{ item.total }}</td>
+              <td class="text-right text-color">{{ item.ratio }}</td>
+              <td class="text-right text-color">{{ item.dso }}</td>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="footer">
+            <tr class="row-total-footer">
+              <td colspan="2" class="font-bold text-lg">Tổng</td>
+              <td class="text-right font-bold text-lg">230.5B</td>
+              <td class="text-right font-bold text-lg">34.3%</td>
+              <td class="text-right font-bold text-lg">143</td>
+            </tr>
+          </ng-template>
+        </p-table>
+      </div>
+    </div>
+
+    <div class="dashboard-panel">
+      <div class="panel-header">
+        <h3 class="panel-title">Xu hướng công nợ</h3>
+      </div>
+      <div class="panel-body">
+        <p-chart type="line" [data]="trendLineData" [options]="trendLineOptions"></p-chart>
+      </div>
+    </div>
+  </div>
+</div>
