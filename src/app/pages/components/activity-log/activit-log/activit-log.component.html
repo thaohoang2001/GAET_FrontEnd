@@ -1,12 +1,14 @@
-<div class="p-6 bg-slate-50 min-h-screen">
+<div class="bg-slate-50 min-h-screen">
     <!-- Header Info -->
     <div class="flex items-center justify-between mb-6">
-        <div class="flex items-center gap-3 text-slate-600 bg-blue-50 p-3 rounded-lg border border-blue-100 flex-1 mr-4">
+        <div
+            class="flex items-center gap-3 text-slate-600 bg-blue-50 p-3 rounded-lg border border-blue-100 flex-1 mr-4">
             <i class="pi pi-info-circle text-blue-500 text-xl"></i>
             <span class="text-sm font-medium">Theo dõi tất cả các hoạt động được thực hiện trên hệ thống.</span>
         </div>
         <div>
-            <p-button label="Export Excel" icon="pi pi-download" severity="secondary" outlined class="p-button-sm"></p-button>
+            <p-button label="Export Excel" icon="pi pi-download" severity="secondary" outlined
+                class="p-button-sm"></p-button>
         </div>
     </div>
 
@@ -17,28 +19,34 @@
                 <label class="block text-xs font-bold text-slate-500 mb-1 opacity-0">Tìm kiếm</label>
                 <p-iconfield iconPosition="left">
                     <p-inputicon class="pi pi-search"></p-inputicon>
-                    <input type="text" pInputText placeholder="Tìm kiếm hoạt động..." class="w-full" [(ngModel)]="searchValue" />
+                    <input type="text" pInputText placeholder="Tìm kiếm hoạt động..." class="w-full"
+                        [(ngModel)]="searchValue" />
                 </p-iconfield>
             </div>
             <div>
                 <label class="block text-xs font-bold text-slate-500 mb-1">Thời gian</label>
-                <p-datepicker [(ngModel)]="dateRange" selectionMode="range" [showIcon]="true" placeholder="01/06/2026 - 01/06/2026" class="w-full"></p-datepicker>
+                <p-datepicker [(ngModel)]="dateRange" selectionMode="range" [showIcon]="true"
+                    placeholder="01/06/2026 - 01/06/2026" class="w-full"></p-datepicker>
             </div>
             <div>
                 <label class="block text-xs font-bold text-slate-500 mb-1">Người thực hiện</label>
-                <p-select [options]="actors" [(ngModel)]="selectedActor" optionLabel="label" placeholder="Tất cả" class="w-full"></p-select>
+                <p-select [options]="actors" [(ngModel)]="selectedActor" optionLabel="label" placeholder="Tất cả"
+                    class="w-full"></p-select>
             </div>
             <div>
                 <label class="block text-xs font-bold text-slate-500 mb-1">Hành động</label>
-                <p-select [options]="actions" [(ngModel)]="selectedAction" optionLabel="label" placeholder="Tất cả" class="w-full"></p-select>
+                <p-select [options]="actions" [(ngModel)]="selectedAction" optionLabel="label" placeholder="Tất cả"
+                    class="w-full"></p-select>
             </div>
             <div>
                 <label class="block text-xs font-bold text-slate-500 mb-1">Đối tượng</label>
-                <p-select [options]="objects" [(ngModel)]="selectedObject" optionLabel="label" placeholder="Tất cả" class="w-full"></p-select>
+                <p-select [options]="objects" [(ngModel)]="selectedObject" optionLabel="label" placeholder="Tất cả"
+                    class="w-full"></p-select>
             </div>
             <div>
                 <label class="block text-xs font-bold text-slate-500 mb-1">Kết quả</label>
-                <p-select [options]="results" [(ngModel)]="selectedResult" optionLabel="label" placeholder="Tất cả" class="w-full"></p-select>
+                <p-select [options]="results" [(ngModel)]="selectedResult" optionLabel="label" placeholder="Tất cả"
+                    class="w-full"></p-select>
             </div>
             <div class="flex gap-2">
                 <p-button label="Lọc" icon="pi pi-filter" severity="primary" class="flex-1"></p-button>

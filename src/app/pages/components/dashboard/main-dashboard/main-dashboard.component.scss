@@ -165,12 +165,11 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 8px 32px 16px;
+  padding-bottom: 10px;
   margin-top: 8px;
   position: relative;
   z-index: 100;
   /* Ensure it stays above any background elements */
-  margin-top: 4rem;
 
   .page-icon {
     font-size: 26px;

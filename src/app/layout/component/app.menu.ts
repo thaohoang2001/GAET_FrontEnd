@@ -42,7 +42,7 @@ export class AppMenu {
                     },
                     { label: 'Quản lý sản phẩm', icon: 'pi pi-fw pi-history', routerLink: ['/product-manager'] },
                     { label: 'Quản lý tài khoản', icon: 'pi pi-fw pi-id-card', routerLink: ['/account-manager'] },
-                    { label: 'Phân quyền người dùng', icon: 'pi pi-fw pi-users', routerLink: [''] },
+                    { label: 'Phân quyền người dùng', icon: 'pi pi-fw pi-users', routerLink: ['1'] },
                     { label: 'Nhật ký hoạt động', icon: 'pi pi-fw pi-file', routerLink: ['/activity-log'] },
                     { label: 'Hỗ trợ', icon: 'pi pi-fw pi-question-circle', routerLink: ['/dashboard/ho-tro'] },
                     { label: 'Đăng xuất', icon: 'pi pi-fw pi-sign-out', command: () => this.onLogout() }
